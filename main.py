@@ -15,10 +15,8 @@ def main():
     try:
         while True:
             try:
-                time.sleep(1)
-                gate.set_gate_angle(180)
-                time.sleep(1)
-                gate.set_gate_angle(0)
+                gate.update_gate()
+                print(gate.is_person_detected())
             except AutomaticAccessGateError as e:
                 print(f"[FAULT] {e}")
             time.sleep(0.3)
