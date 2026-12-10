@@ -11,12 +11,12 @@ def main():
     print("Press Ctrl+C to stop.\n")
 
     gate = AutomaticAccessGate()
+    gate.set_gate_angle(180)
 
     try:
         while True:
             try:
-                gate.update_gate()
-                print(gate.is_person_detected())
+
             except AutomaticAccessGateError as e:
                 print(f"[FAULT] {e}")
             time.sleep(0.3)
